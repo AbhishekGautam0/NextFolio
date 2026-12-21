@@ -108,7 +108,8 @@ export function HeroScene3D({ className = '' }: HeroScene3DProps) {
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const isMobileInit = width < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.5 : 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -276,8 +277,8 @@ export function HeroScene3D({ className = '' }: HeroScene3DProps) {
       });
     });
 
-    // Depth particle constellation field
-    const particleCount = width < 768 ? 160 : 320;
+    // Depth particle constellation field (lighter on mobile for smooth 60fps)
+    const particleCount = width < 768 ? 90 : 280;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       particlePositions[i * 3] = (Math.random() - 0.5) * 20;
@@ -349,14 +350,17 @@ export function HeroScene3D({ className = '' }: HeroScene3DProps) {
       scrollProgress = Math.min(Math.max(window.scrollY / heroHeight, 0), 1.5);
     };
 
+    let baseSculptureY = width < 768 ? 1.3 : 0.1;
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2));
       renderer.setSize(w, h);
       updateSculptureOffset(w);
+      baseSculptureY = w < 768 ? 1.3 : 0.1;
     };
 
     const observer = new IntersectionObserver(
@@ -403,7 +407,7 @@ export function HeroScene3D({ className = '' }: HeroScene3DProps) {
       ringC.rotation.z = t * 0.16;
       ringC.rotation.y = -Math.PI * 0.18 + Math.cos(t * 0.28) * 0.18;
 
-      sculptureGroup.position.y = Math.sin(t * 0.7) * 0.2 + (window.innerWidth < 768 ? 1.5 : 0.1);
+      sculptureGroup.position.y = Math.sin(t * 0.7) * 0.18 + baseSculptureY;
 
       // Floating shards
       shapeData.forEach((item) => {

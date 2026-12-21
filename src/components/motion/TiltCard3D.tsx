@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -13,8 +13,9 @@ interface TiltCard3DProps {
 }
 
 /**
- * Interactive 3D perspective tilt card with physics smoothing and cursor-tracked
- * specular glare overlay.
+ * Interactive 3D perspective tilt card on hover-capable desktop pointers.
+ * Gracefully degrades to a crisp, zero-overflow static wrapper on touch/mobile
+ * devices for silky 60fps scrolling.
  */
 export function TiltCard3D({
   children,
@@ -25,6 +26,15 @@ export function TiltCard3D({
 }: TiltCard3DProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [hovered, setHovered] = useState(false);
+  const [canTilt, setCanTilt] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+    const update = () => setCanTilt(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
 
   const rawX = useMotionValue(0.5);
   const rawY = useMotionValue(0.5);
@@ -43,6 +53,7 @@ export function TiltCard3D({
   );
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!canTilt) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -53,20 +64,27 @@ export function TiltCard3D({
   };
 
   const handleMouseEnter = () => {
+    if (!canTilt) return;
     setHovered(true);
   };
 
   const handleMouseLeave = () => {
+    if (!canTilt) return;
     setHovered(false);
     rawX.set(0.5);
     rawY.set(0.5);
   };
 
+  if (!canTilt) {
+    return (
+      <div className={cn('h-full min-w-0 transition-transform duration-200 active:scale-[0.99]', className)}>
+        {children}
+      </div>
+    );
+  }
+
   return (
-    <div
-      style={{ perspective: 1100 }}
-      className={cn('h-full', className)}
-    >
+    <div style={{ perspective: 1100 }} className={cn('h-full min-w-0', className)}>
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}

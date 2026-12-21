@@ -9,8 +9,8 @@ import { TiltCard3D } from '@/components/motion/TiltCard3D';
 
 export function AboutContent() {
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="about" className="py-12 sm:py-16 md:py-24 overflow-x-clip">
+      <div className="container mx-auto px-4 sm:px-6 min-w-0">
         <AnimatedWrapper animationType="zoom-3d">
           <div className="text-center mb-10 sm:mb-14">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-pink-400 mb-3">
@@ -25,9 +25,9 @@ export function AboutContent() {
           </div>
         </AnimatedWrapper>
 
-        <div className="grid md:grid-cols-5 gap-8 md:gap-12 items-center mb-14 md:mb-20">
-          <AnimatedWrapper animationType="slide-right" className="md:col-span-2">
-            <TiltCard3D maxTilt={10} scale={1.03} className="max-w-xs sm:max-w-sm mx-auto">
+        <div className="grid md:grid-cols-5 gap-8 md:gap-12 items-center mb-12 md:mb-20 min-w-0">
+          <AnimatedWrapper animationType="slide-right" className="md:col-span-2 w-full">
+            <TiltCard3D maxTilt={10} scale={1.03} className="max-w-[260px] sm:max-w-sm mx-auto w-full">
               <div className="relative w-full aspect-square rounded-2xl p-1.5 bg-gradient-to-br from-primary/60 via-accent/30 to-primary/20 dark:from-purple-500/70 dark:via-pink-500/60 dark:to-orange-500/60 shadow-2xl">
                 <div className="relative w-full h-full rounded-[0.85rem] overflow-hidden bg-card group">
                   <Image

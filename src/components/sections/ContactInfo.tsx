@@ -33,8 +33,8 @@ export function ContactInfo() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="contact" className="py-12 sm:py-16 md:py-24 overflow-x-clip">
+      <div className="container mx-auto px-4 sm:px-6 min-w-0">
         <AnimatedWrapper animationType="zoom-3d">
           <div className="text-center mb-10 sm:mb-14">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-pink-400 mb-3">
@@ -49,16 +49,16 @@ export function ContactInfo() {
           </div>
         </AnimatedWrapper>
 
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+        <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-stretch min-w-0">
           <AnimatedWrapper animationType="slide-right">
             <TiltCard3D maxTilt={6} scale={1.015}>
-              <Card className="h-full shadow-xl hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 bg-card/90 backdrop-blur-sm">
-                <CardHeader className="pb-3 pt-5 px-5 sm:px-6">
+              <Card className="h-full min-w-0 overflow-hidden shadow-xl hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 bg-card/90 backdrop-blur-sm">
+                <CardHeader className="pb-3 pt-5 px-4 sm:px-6">
                   <CardTitle className="text-xl sm:text-2xl text-primary dark:bg-gradient-to-r dark:from-purple-400 dark:via-pink-500 dark:to-orange-400 dark:text-transparent dark:bg-clip-text">
                     Contact Details
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4 sm:space-y-5 p-5 sm:p-6">
+                <CardContent className="space-y-4 sm:space-y-5 p-4 sm:p-6">
                   {CONTACT_INFO.map((item) => {
                     const canCopy = item.label === 'Phone' || item.label === 'Email';
                     const isCopied = copiedLabel === item.label;
@@ -108,13 +108,13 @@ export function ContactInfo() {
 
           <AnimatedWrapper animationType="slide-left">
             <TiltCard3D maxTilt={6} scale={1.015}>
-              <Card className="h-full shadow-xl hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 bg-card/90 backdrop-blur-sm">
-                <CardHeader className="pb-3 pt-5 px-5 sm:px-6">
+              <Card className="h-full min-w-0 overflow-hidden shadow-xl hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 bg-card/90 backdrop-blur-sm">
+                <CardHeader className="pb-3 pt-5 px-4 sm:px-6">
                   <CardTitle className="text-xl sm:text-2xl text-primary dark:bg-gradient-to-r dark:from-purple-400 dark:via-pink-500 dark:to-orange-400 dark:text-transparent dark:bg-clip-text">
                     Connect With Me
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3 sm:space-y-4 p-5 sm:p-6">
+                <CardContent className="space-y-3 sm:space-y-4 p-4 sm:p-6">
                   <p className="text-sm sm:text-base text-muted-foreground">
                     Message me directly for Shopify projects, tracking setups, audits, or monthly retainers:
                   </p>

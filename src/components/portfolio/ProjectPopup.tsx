@@ -24,7 +24,7 @@ export function ProjectPopup({ project, isOpen, onClose }: ProjectPopupProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-2xl p-0 shadow-2xl overflow-y-auto max-h-[85vh] border-border/80">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-2xl p-0 shadow-2xl overflow-y-auto overflow-x-hidden max-h-[85vh] rounded-xl border-border/80">
         <div className="relative w-full aspect-video overflow-hidden">
           <Image
             src={project.image}

@@ -96,8 +96,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-background text-foreground overflow-x-hidden`}>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth overflow-x-clip">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-background text-foreground overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -110,7 +110,7 @@ export default function RootLayout({
         >
           <MotionGraphicsShell />
           <Navbar />
-          <main className="relative z-10 flex-grow">
+          <main className="relative z-10 flex-grow w-full overflow-x-clip">
             {children}
           </main>
           <Footer />

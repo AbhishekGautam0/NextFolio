@@ -57,7 +57,7 @@ export function Navbar() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+      <div className="container mx-auto flex h-16 md:h-20 items-center justify-between px-4 md:px-6 min-w-0">
         <Link href="/#home" className="flex items-center gap-2 group" onClick={() => setIsOpen(false)}>
           <span className="text-2xl font-bold tracking-tight text-primary dark:bg-gradient-to-r dark:from-purple-500 dark:via-pink-500 dark:to-orange-500 dark:text-transparent dark:bg-clip-text transition-transform duration-300 group-hover:scale-[1.03]">
             Abhishek G.
@@ -104,7 +104,7 @@ export function Navbar() {
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-xs bg-background p-6">
+            <SheetContent side="right" className="w-[85vw] max-w-xs bg-background p-6">
               <SheetHeader>
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               </SheetHeader>

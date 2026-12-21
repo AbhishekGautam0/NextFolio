@@ -16,7 +16,7 @@ interface PortfolioCardProps {
 export function PortfolioCard({ project, onViewProject }: PortfolioCardProps) {
   return (
     <TiltCard3D maxTilt={7} scale={1.02}>
-      <Card className="overflow-hidden shadow-lg hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 flex flex-col h-full group bg-card/90 backdrop-blur-sm">
+      <Card className="overflow-hidden min-w-0 shadow-lg hover:shadow-2xl hover:border-primary/40 dark:hover:border-pink-500/40 transition-all duration-300 flex flex-col h-full group bg-card/90 backdrop-blur-sm">
         <CardHeader className="p-0">
           <div className="relative w-full aspect-video overflow-hidden">
             <Image
@@ -36,8 +36,8 @@ export function PortfolioCard({ project, onViewProject }: PortfolioCardProps) {
             </span>
           </div>
         </CardHeader>
-        <CardContent className="p-6 flex-grow" style={{ transform: 'translateZ(20px)' }}>
-          <CardTitle className="text-2xl mb-2 text-primary dark:bg-gradient-to-r dark:from-purple-400 dark:via-pink-500 dark:to-orange-400 dark:text-transparent dark:bg-clip-text">
+        <CardContent className="p-4 sm:p-6 flex-grow min-w-0">
+          <CardTitle className="text-xl sm:text-2xl mb-2 text-primary dark:bg-gradient-to-r dark:from-purple-400 dark:via-pink-500 dark:to-orange-400 dark:text-transparent dark:bg-clip-text">
             {project.name}
           </CardTitle>
           <div className="flex flex-wrap gap-2 mb-3">
@@ -51,7 +51,7 @@ export function PortfolioCard({ project, onViewProject }: PortfolioCardProps) {
             {project.description}
           </CardDescription>
         </CardContent>
-        <CardFooter className="p-6 border-t border-border/70">
+        <CardFooter className="p-4 sm:p-6 border-t border-border/70">
           <Button
             onClick={() => onViewProject(project)}
             className="w-full shadow-md hover:shadow-lg transition-all duration-300 dark:bg-gradient-to-r dark:from-purple-600/90 dark:via-pink-600/90 dark:to-orange-500/90 dark:hover:from-purple-600 dark:hover:via-pink-600 dark:hover:to-orange-500 dark:text-white dark:border-0"

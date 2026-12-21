@@ -102,7 +102,7 @@ export type ContactInfoItem = {
 
 export const CONTACT_INFO: ContactInfoItem[] = [
   { icon: Phone, label: 'Phone', value: '+91 9589482056', href: 'tel:+919589482056' },
-  { icon: Mail, label: 'Email', value: 'abhishekgautam@gmail.com', href: 'mailto:aabhishek.gautamm@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'aabhishek.gautamm@gmail.com', href: 'mailto:aabhishek.gautamm@gmail.com' },
   { icon: MapPin, label: 'Address', value: 'Indore, Madhya Pradesh, India' },
 ];
 

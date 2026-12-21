@@ -81,8 +81,8 @@ const SERVICES = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-12 sm:py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="services" className="py-12 sm:py-16 md:py-24 overflow-x-clip">
+      <div className="container mx-auto px-4 sm:px-6 min-w-0">
         <AnimatedWrapper animationType="zoom-3d">
           <div className="text-center mb-12 sm:mb-16">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-pink-400 mb-3">
@@ -139,9 +139,9 @@ export function ServicesSection() {
 
         {/* Client Conversion Callout */}
         <AnimatedWrapper animationType="slide-up" delay={0.2} className="mt-12 sm:mt-14">
-          <div className="rounded-2xl border border-primary/25 dark:border-pink-500/25 bg-gradient-to-r from-primary/10 via-card/90 to-accent/10 dark:from-purple-500/15 dark:via-card/85 dark:to-orange-500/15 backdrop-blur-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-            <div className="text-center md:text-left">
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-1.5">
+          <div className="rounded-2xl border border-primary/25 dark:border-pink-500/25 bg-gradient-to-r from-primary/10 via-card/90 to-accent/10 dark:from-purple-500/15 dark:via-card/85 dark:to-orange-500/15 backdrop-blur-md p-5 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xl">
+            <div className="text-center md:text-left min-w-0">
+              <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-1.5">
                 Need one reliable developer for your entire Shopify store?
               </h3>
               <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
@@ -151,7 +151,7 @@ export function ServicesSection() {
             <Button
               asChild
               size="lg"
-              className="shrink-0 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 dark:bg-gradient-to-r dark:from-purple-600 dark:via-pink-600 dark:to-orange-500 dark:text-white dark:border-0"
+              className="w-full sm:w-auto shrink-0 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 dark:bg-gradient-to-r dark:from-purple-600 dark:via-pink-600 dark:to-orange-500 dark:text-white dark:border-0"
             >
               <Link href="/#contact" className="inline-flex items-center gap-2">
                 Discuss Your Store <ArrowRight className="h-4 w-4" />

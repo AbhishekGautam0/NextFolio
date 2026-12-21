@@ -31,7 +31,7 @@ export function PortfolioGrid() {
 
   return (
     <>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 min-w-0">
         {displayedProjects.map((project, index) => (
           <AnimatedWrapper
             key={project.id}

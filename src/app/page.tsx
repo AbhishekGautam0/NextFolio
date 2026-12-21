@@ -24,7 +24,7 @@ export default function HomePage() {
       <TechMarquee />
 
       {/* About Section */}
-      <div className="relative bg-gradient-to-br from-secondary via-background to-background dark:from-secondary/30 dark:via-background dark:to-background">
+      <div className="relative bg-gradient-to-br from-secondary via-background to-background dark:from-secondary/30 dark:via-background dark:to-background overflow-x-clip">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-motion-grid opacity-30 dark:opacity-20" />
         <div className="relative z-10">
           <AboutContent />
@@ -50,9 +50,9 @@ export default function HomePage() {
       </div>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="relative py-12 sm:py-16 md:py-24 bg-background overflow-hidden">
+      <section id="portfolio" className="relative py-12 sm:py-16 md:py-24 bg-background overflow-x-clip">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-motion-grid opacity-25 dark:opacity-20" />
-        <div className="container relative z-10 mx-auto px-4 md:px-6">
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 min-w-0">
           <AnimatedWrapper animationType="zoom-3d">
             <div className="text-center mb-12 sm:mb-16">
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-pink-400 mb-3">
@@ -61,8 +61,8 @@ export default function HomePage() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3 text-primary dark:bg-gradient-to-r dark:from-purple-500 dark:via-pink-500 dark:to-orange-500 dark:text-transparent dark:bg-clip-text">
                 My Portfolio
               </h2>
-              <p className="text-md sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto">
-                Here are some of the Shopify storefronts I&apos;ve crafted. Hover for 3D depth or click any project for full details.
+              <p className="text-sm sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto">
+                Here are some of the Shopify storefronts I&apos;ve crafted. Tap or click any project for full details.
               </p>
             </div>
           </AnimatedWrapper>
