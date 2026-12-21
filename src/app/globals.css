@@ -37,37 +37,37 @@ body {
     --radius: 0.5rem;
 
     /* Sidebar specific colors - light mode */
-    --sidebar-background: 30 50% 94%;   /* Slightly darker beige */
-    --sidebar-foreground: 19 35% 23%;   /* Dark Brown */
-    --sidebar-primary: 22 40% 46%;      /* Warm Tan/Brown */
-    --sidebar-primary-foreground: 0 0% 100%; /* White */
-    --sidebar-accent: 22 40% 46%;       /* Warm Tan/Brown */
-    --sidebar-accent-foreground: 0 0% 100%; /* White */
-    --sidebar-border: 25 30% 80%;       /* Light Earthy Border for Sidebar */
-    --sidebar-ring: 22 40% 50%;         /* Brighter Tan/Brown for rings */
+    --sidebar-background: 30 50% 94%;
+    --sidebar-foreground: 19 35% 23%;
+    --sidebar-primary: 22 40% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 22 40% 46%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 25 30% 80%;
+    --sidebar-ring: 22 40% 50%;
   }
 
   .dark {
-    /* Dark Mode - UNCHANGED from previous state */
-    --background: 220 15% 10%;    /* Very Dark Blue-Gray */
-    --foreground: 210 15% 90%;    /* Light Gray for text */
-    --card: 220 15% 13%;          /* Slightly lighter than background for cards */
-    --card-foreground: 210 15% 90%; /* Same as main foreground */
+    /* Dark Mode Palette */
+    --background: 220 15% 10%;
+    --foreground: 210 15% 90%;
+    --card: 220 15% 13%;
+    --card-foreground: 210 15% 90%;
     --popover: 220 15% 13%;
     --popover-foreground: 210 15% 90%;
-    --primary: 327 80% 60%;       /* Adjusted Pink for dark mode */
-    --primary-foreground: 220 15% 10%; /* Dark for text on primary */
-    --secondary: 220 15% 18%;      /* Darker shade for secondary elements */
-    --secondary-foreground: 210 10% 70%; /* Lighter gray for text on secondary */
+    --primary: 327 80% 60%;
+    --primary-foreground: 220 15% 10%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 10% 70%;
     --muted: 220 15% 18%;
     --muted-foreground: 210 10% 65%;
-    --accent: 25 85% 60%;         /* Orange (slightly adjusted for dark) */
-    --accent-foreground: 220 15% 10%; /* Dark for text on accent */
+    --accent: 25 85% 60%;
+    --accent-foreground: 220 15% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 15% 25%;        /* Dark border */
-    --input: 220 15% 25%;         /* Dark input */
-    --ring: 327 80% 65%;          /* Primary color for rings */
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 327 80% 65%;
 
     --chart-1: 327 80% 60%;
     --chart-2: 25 85% 60%;
@@ -75,7 +75,6 @@ body {
     --chart-4: 300 50% 60%;
     --chart-5: 340 60% 65%;
 
-    /* Sidebar specific colors - dark mode - UNCHANGED */
     --sidebar-background: 220 15% 8%;
     --sidebar-foreground: 210 15% 90%;
     --sidebar-primary: 327 80% 60%;
@@ -109,42 +108,111 @@ body {
   }
 }
 
-/* Animation classes */
-.scroll-animate-fade-in {
-  opacity: 0;
-  transition: opacity 0.8s ease-out;
-}
-.scroll-animate-fade-in.is-visible {
-  opacity: 1;
+/* Motion-graphics utilities */
+@layer utilities {
+  .bg-motion-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .animate-marquee {
+    animation: marqueeScroll 32s linear infinite;
+  }
+
+  .animate-orbit-slow {
+    animation: orbitSpin 18s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbitSpinReverse 14s linear infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 6s ease-in-out infinite;
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  .animate-float-y {
+    animation: floatY 6s ease-in-out infinite;
+  }
 }
 
-.scroll-animate-slide-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.scroll-animate-slide-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-animate-slide-left {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.scroll-animate-slide-left.is-visible {
-  opacity: 1;
-  transform: translateX(0);
+@keyframes orbitSpin {
+  from {
+    transform: translateZ(10px) rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: translateZ(10px) rotateX(68deg) rotateZ(360deg);
+  }
 }
 
-.scroll-animate-slide-right {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+@keyframes orbitSpinReverse {
+  from {
+    transform: translateZ(16px) rotateY(22deg) rotateX(56deg) rotateZ(360deg);
+  }
+  to {
+    transform: translateZ(16px) rotateY(22deg) rotateX(56deg) rotateZ(0deg);
+  }
 }
-.scroll-animate-slide-right.is-visible {
-  opacity: 1;
-  transform: translateX(0);
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateZ(-30px) scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateZ(-30px) scale(1.06);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-pulse-slow,
+  .animate-gradient-shift,
+  .animate-float-y {
+    animation: none !important;
+  }
 }

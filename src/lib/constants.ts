@@ -2,6 +2,11 @@ import type { LucideIcon } from 'lucide-react';
 import {
   GaugeCircle,
   Code2,
+  BarChart3,
+  Activity,
+  TrendingUp,
+  Plug,
+  ShieldCheck,
 } from 'lucide-react';
 import { WhatsappIcon } from '@/components/ui/WhatsappIcon';
 import { Linkedin, Mail, MapPin, Phone, GraduationCap, Lightbulb, Code, Store, FileCode, Palette, PenTool, MonitorSmartphone, Briefcase } from 'lucide-react';
@@ -15,8 +20,8 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   { name: 'Home', href: '/#home' },
   { name: 'About', href: '/#about' },
-  // { name: 'Education', href: '/#education' }, // Removed
-  // { name: 'Experience', href: '/#experience' }, // Removed
+  { name: 'Services', href: '/#services' },
+  { name: 'Experience', href: '/#experience' },
   { name: 'Portfolio', href: '/#portfolio' },
   { name: 'Contact', href: '/#contact' },
 ];
@@ -59,7 +64,7 @@ export const PROJECTS_DATA: Project[] = [
     image: '/portfolio-images/REVA-GROWTH.png',
     imageHint: 'REVA-GROWTH',
   },
-   {
+  {
     id: 'mindright',
     name: 'Mindright',
     tech: ['HTML', 'CSS', 'Liquid', 'JavaScript'],
@@ -102,12 +107,12 @@ export const CONTACT_INFO: ContactInfoItem[] = [
 ];
 
 export const SOCIAL_LINKS: NavItem[] = [
-    { name: 'LinkedIn', href: 'https://linkedin.com/in/abhishek-gautam-dev25', icon: Linkedin },
-    {
-      name: "WhatsApp",
-      href: "https://wa.me/919589482056",
-      icon: WhatsappIcon, 
-   },  
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/abhishek-gautam-dev25', icon: Linkedin },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/919589482056",
+    icon: WhatsappIcon,
+  },
 ];
 
 export type Skill = {
@@ -180,9 +185,39 @@ export const SKILLS_DATA: Skill[] = [
   },
   {
     name: 'Custom Feature Development',
-    icon: Code2, // Replace with your preferred icon
+    icon: Code2,
     level: 'Advanced',
     desc: 'Experienced in replacing third-party apps with custom-coded solutions for smoother performance and greater flexibility in feature customization.'
+  },
+  {
+    name: 'GA4 & GTM Analytics',
+    icon: BarChart3,
+    level: 'Advanced',
+    desc: 'End-to-end Google Analytics 4 and Tag Manager setup with full ecommerce funnel events (view item, add to cart, checkout, purchase) and clean attribution.'
+  },
+  {
+    name: 'Customer Events & Web Pixels',
+    icon: Activity,
+    level: 'Advanced',
+    desc: 'Custom Shopify Customer Events and Web Pixels API implementations (analytics.subscribe) for accurate Meta, Google Ads, TikTok, and server-side conversion tracking.'
+  },
+  {
+    name: 'Shopify API & Integrations',
+    icon: Plug,
+    level: 'Advanced',
+    desc: 'Seamless integration of payment gateways, Klaviyo/CRM flows, ERP feeds, shipping tools, and third-party APIs tailored to your store operations.'
+  },
+  {
+    name: 'SEO & CRO Optimization',
+    icon: TrendingUp,
+    level: 'Advanced',
+    desc: 'Technical SEO hygiene, structured data, A/B testing support, cart/checkout friction fixes, and conversion-focused UI improvements that drive revenue.'
+  },
+  {
+    name: 'Store Audits & Ongoing Support',
+    icon: ShieldCheck,
+    level: 'Expert',
+    desc: 'Comprehensive Shopify health audits, safe theme updates, cross-device QA, rapid bug fixes, and dedicated maintenance for worry-free store operations.'
   }
 ];
 
@@ -227,20 +262,20 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     duration: 'Nov 2023 - Aug 2025',
     locationType: 'On Site',
     description: [
-  "Led the design section of Shopify development projects, collaborating closely with clients to understand their vision.",
-  "Translated Figma designs into pixel-perfect, responsive Shopify storefronts using HTML, SCSS, JavaScript, and Liquid.",
-  "Utilized expert knowledge of HTML, CSS, JavaScript, and Shopify Liquid to customize themes and templates.",
-  "Integrated third-party apps and APIs to extend store functionality, including product upsells, cart drawers, and custom pop-ups.",
-  "Ensured cross-browser and cross-device compatibility by implementing mobile-first design and thorough QA testing.",
-  "Improved performance and load times by optimizing Liquid templates, reducing unnecessary scripts, and lazy loading assets."
-],      
+      "Led the design section of Shopify development projects, collaborating closely with clients to understand their vision.",
+      "Translated Figma designs into pixel-perfect, responsive Shopify storefronts using HTML, SCSS, JavaScript, and Liquid.",
+      "Utilized expert knowledge of HTML, CSS, JavaScript, and Shopify Liquid to customize themes and templates.",
+      "Integrated third-party apps and APIs to extend store functionality, including product upsells, cart drawers, and custom pop-ups.",
+      "Ensured cross-browser and cross-device compatibility by implementing mobile-first design and thorough QA testing.",
+      "Improved performance and load times by optimizing Liquid templates, reducing unnecessary scripts, and lazy loading assets."
+    ],
 
     icon: Briefcase,
   },
   {
-    company: 'parkhya solutions',
+    company: 'Parkhya Solutions',
     role: 'Shopify Developer',
-    duration: 'Aug 2025 - Present',
+    duration: 'Aug 2025 - Oct 2026',
     locationType: 'On Site', // or 'On Site' if applicable
     description: [
       "Replaced third-party apps with custom-coded solutions wherever possible, resulting in smoother performance and more flexible feature customization.",
@@ -253,9 +288,21 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       "Gained expertise in performance auditing tools like Lighthouse and GTmetrix to guide optimization efforts."
     ],
     icon: Briefcase,
-  }
+  },
+  {
+    company: "Growisto",
+    role: "Software Developer - Shopify",
+    duration: "Nov 2026 - Present",
+    locationType: "Hybrid",
+    description: [
+      "Developing and maintaining custom Shopify and Shopify Plus storefronts using Liquid, HTML, CSS, and JavaScript.",
+      "Collaborating on code reviews, version control, and deployment workflows using GitHub.",
+      "Implementing responsive UI components, performance improvements, and scalable theme architecture.",
+    ],
+    icon: Briefcase,
+  },
 ];
 
-export const SITE_TITLE = "Abhishek Gautam | Shopify Developer";
-export const SITE_DESCRIPTION = "Personal portfolio of Abhishek Gautam, a passionate Shopify developer Setup high-performing custom Stores and e-commerce solutions.";
+export const SITE_TITLE = "Abhishek Gautam | End-to-End Shopify Developer & Analytics Specialist";
+export const SITE_DESCRIPTION = "Full-service Shopify Developer building high-converting custom themes, speed optimizations, app replacements, GA4 tracking, Shopify Customer Events, and Web Pixels for growing eCommerce brands.";
 
